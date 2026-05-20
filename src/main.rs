@@ -9,7 +9,7 @@ use serenity::http::Http;
 #[derive(serde::Deserialize)]
 struct Config {
     channel_id: String,
-    mc_server_path: String,
+    //mc_server_path: String,
     startup_message: String,
     shutdown_message: String,
 }
