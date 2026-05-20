@@ -20,7 +20,7 @@ async fn main() {
     dotenv::dotenv().ok();
     let token = env::var("DISCORD_TOKEN").expect("Expected a token in the environment");
 
-    //Load conf.json
+    //Load config.json
     let config: Config = serde_json::from_str(
         &std::fs::read_to_string("config.json").expect("config.json not found")
     ).expect("Failed to parse config.json");
