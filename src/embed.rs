@@ -1,5 +1,5 @@
-use serenity::all::{Colour, CreateEmbed};
 use crate::Config;
+use serenity::all::{Colour, CreateEmbed};
 
 pub fn start_embed(config: &Config) -> CreateEmbed {
     CreateEmbed::default()
