@@ -1,6 +1,15 @@
 {
   "channel_id": "1486746476074893545",
-  "mc_server_path": "C:/Users/etien/Documents/testbotdisc",
+  "mc_server_path": "path to server",
   "startup_message": "The server is online, come play!",
-  "shutdown_message": "The server is now offline."
+  "shutdown_message": "The server is now offline.",
+  "stats": {
+    "deaths": true,
+    "blocks_mined": true,
+    "blocks_placed": false,
+    "playtime": true,
+    "mobs_killed": true,
+    "damage_dealt": false,
+    "damage_taken": false
+  }
 }
