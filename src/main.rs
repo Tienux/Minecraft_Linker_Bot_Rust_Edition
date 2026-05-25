@@ -1,18 +1,16 @@
 mod embed;
+mod model;
+mod stats;
 
+use crate::model::config::Config;
 use serenity::all::ChannelId;
 use serenity::builder::CreateMessage;
 use serenity::http::Http;
 use std::env;
+use std::path::Path;
 use std::sync::Arc;
 
-#[derive(serde::Deserialize)]
-struct Config {
-    channel_id: String,
-    //mc_server_path: String,
-    startup_message: String,
-    shutdown_message: String,
-}
+const CONFIG_JSON_FILE: &str = "config.json";
 #[tokio::main]
 async fn main() {
     // Load .env
@@ -21,7 +19,7 @@ async fn main() {
 
     //Load config.json
     let config: Config = serde_json::from_str(
-        &std::fs::read_to_string("config.json").expect("config.json not found"),
+        &std::fs::read_to_string(CONFIG_JSON_FILE).expect("config.json not found"),
     )
     .expect("Failed to parse config.json");
 
@@ -36,6 +34,7 @@ async fn main() {
     let channel = ChannelId::from(channel_id);
 
     let embed = embed::start_embed(&config);
+    stats::save_snapshot(&config.mc_server_path);
     let _ = channel
         .send_message(&*http, CreateMessage::default().embed(embed))
         .await;
@@ -45,8 +44,14 @@ async fn main() {
         .await
         .expect("Failed to listen for ctrl_c");
 
-    let embed = embed::stop_embed(&config);
+    let players = stats::read_stats(&config.mc_server_path);
+    let snapshot_path = Path::new(&config.mc_server_path).join("session_snapshot.json");
+    let snapshot = stats::load_snapshot(&snapshot_path.to_string_lossy());
+    let embed = stats::build_stop_embed(&players, snapshot.as_ref(), &config);
     let _ = channel
         .send_message(&*http, CreateMessage::default().embed(embed))
         .await;
+    if snapshot_path.exists() {
+        let _ = std::fs::remove_file(&snapshot_path);
+    }
 }
