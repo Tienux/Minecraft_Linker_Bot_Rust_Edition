@@ -13,6 +13,7 @@ pub struct StatsConfig {
 pub struct Config {
     pub channel_id: String,
     pub mc_server_path: String,
+    pub path_to_mapping_file: String,
     pub startup_message: String,
     pub shutdown_message: String,
     pub stats: StatsConfig,

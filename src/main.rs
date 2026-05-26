@@ -1,6 +1,7 @@
 mod embed;
 mod model;
 mod stats;
+mod log;
 
 use crate::model::config::Config;
 use serenity::all::ChannelId;
