@@ -12,5 +12,17 @@
     "mobs_killed": true,
     "damage_dealt": false,
     "damage_taken": false
+  },
+  "events": {
+    "deaths": true,
+    "pvp_deaths": true,
+    "join_leave": false,
+    "server_stop": true
+  },
+  "event_messages": {
+    "death_pve": " {player} {message}",
+    "death_pvp": "{victim} got destroyed by {killer}!",
+    "player_join": " {player} joined the server!",
+    "player_leave": " {player} left the server."
   }
 }
