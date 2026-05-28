@@ -1,6 +1,6 @@
 use crate::model::config::Config;
 use crate::model::player::PlayerStats;
-use crate::stats::constants::{
+use crate::stats::constants_stats::{
     CUSTOM, DAMAGE_DEALT, DAMAGE_TAKEN, DEATHS, KILLED, MINED, PLAY_TIME, USED,
 };
 use serde_json::{json, Value};

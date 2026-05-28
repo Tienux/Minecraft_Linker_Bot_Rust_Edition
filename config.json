@@ -1,6 +1,7 @@
 {
   "channel_id": "1486746476074893545",
-  "mc_server_path": "path to server",
+  "mc_server_path": "Path to server path",
+  "path_to_mapping_file": "Path to mapping file",
   "startup_message": "The server is online, come play!",
   "shutdown_message": "The server is now offline.",
   "stats": {
@@ -11,5 +12,17 @@
     "mobs_killed": true,
     "damage_dealt": false,
     "damage_taken": false
+  },
+  "events": {
+    "deaths": true,
+    "pvp_deaths": true,
+    "join_leave": true,
+    "server_stop": true
+  },
+  "event_messages": {
+    "death_pve": " {player} {message}",
+    "death_pvp": "{victim} got destroyed by {killer}!",
+    "player_join": " {player} joined the server!",
+    "player_leave": " {player} left the server."
   }
 }
