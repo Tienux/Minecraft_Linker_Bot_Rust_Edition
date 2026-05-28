@@ -9,7 +9,6 @@ pub struct StatsConfig {
     pub damage_taken: bool,
 }
 
-
 #[derive(serde::Deserialize)]
 pub struct EventsConfig {
     pub deaths: bool,
@@ -25,7 +24,6 @@ pub struct EventMessagesConfig {
     pub player_join: String,
     pub player_leave: String,
 }
-
 
 #[derive(serde::Deserialize)]
 pub struct Config {

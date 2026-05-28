@@ -1,19 +1,19 @@
 mod embed;
+mod log;
 mod model;
 mod stats;
-mod log;
 
-use std::collections::HashSet;
+use crate::log::minecraft_log::watch_log;
 use crate::model::config::Config;
 use serenity::all::ChannelId;
 use serenity::builder::CreateMessage;
 use serenity::http::Http;
+use std::collections::HashSet;
 use std::env;
 use std::path::Path;
 use std::sync::Arc;
-use tokio::sync::Mutex;
 use tokio::sync::oneshot::channel;
-use crate::log::log::watch_log;
+use tokio::sync::Mutex;
 
 const CONFIG_JSON_FILE: &str = "config.json";
 #[tokio::main]
@@ -41,6 +41,16 @@ async fn main() {
 
     let embed = embed::start_embed(&config);
     stats::save_snapshot(&config.mc_server_path);
+
+    let log_path = Path::new(&config.mc_server_path)
+        .join("logs")
+        .join("latest.log");
+    if !log_path.exists() {
+        eprintln!("❌ Log file not found: {log_path:?}");
+        eprintln!("❌ Check mc_server_path in config.json");
+        return;
+    }
+
     let _ = channel
         .send_message(&*http, CreateMessage::default().embed(embed))
         .await;
@@ -50,7 +60,14 @@ async fn main() {
     let online_players: Arc<Mutex<HashSet<String>>> = Arc::new(Mutex::new(HashSet::new()));
 
     tokio::spawn(async move {
-       watch_log(config_log, http_log, channel_id, online_players, shutdown_tx).await;
+        watch_log(
+            config_log,
+            http_log,
+            channel_id,
+            online_players,
+            shutdown_tx,
+        )
+        .await;
     });
 
     // Stop message On Ctrl+c

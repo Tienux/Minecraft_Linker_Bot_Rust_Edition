@@ -1,4 +1,3 @@
-
 pub const DEATH_KEYWORDS: &[&str] = &[
     // Players and mobs
     "was slain by",

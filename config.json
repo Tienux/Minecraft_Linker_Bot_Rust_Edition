@@ -1,7 +1,7 @@
 {
   "channel_id": "1486746476074893545",
-  "mc_server_path": "path to server",
-  "path_to_mapping_file": "path to mapping file",
+  "mc_server_path": "Path to server path",
+  "path_to_mapping_file": "Path to mapping file",
   "startup_message": "The server is online, come play!",
   "shutdown_message": "The server is now offline.",
   "stats": {
@@ -16,7 +16,7 @@
   "events": {
     "deaths": true,
     "pvp_deaths": true,
-    "join_leave": false,
+    "join_leave": true,
     "server_stop": true
   },
   "event_messages": {

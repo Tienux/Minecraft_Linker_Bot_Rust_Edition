@@ -1,2 +1,2 @@
-pub mod log;
 mod constants_log;
+pub mod minecraft_log;
