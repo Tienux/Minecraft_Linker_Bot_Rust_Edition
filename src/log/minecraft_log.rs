@@ -11,27 +11,27 @@ use crate::model::config::Config;
 use serenity::http::Http;
 use tokio::fs::File;
 use tokio::io::{AsyncBufReadExt, AsyncSeekExt, BufReader};
-use tokio::sync::oneshot::Sender;
+use tokio::sync::mpsc::Sender;
 use tokio::sync::Mutex;
 use tokio::time::{sleep, Duration};
 
 pub async fn watch_log(
     config: Arc<Config>,
     http: Arc<Http>,
-    channel_id: u64,
+    channel_id: ChannelId,
     online_players: Arc<Mutex<HashSet<String>>>,
     shutdown_tx: Sender<()>,
 ) {
     let log_path = Path::new(&config.mc_server_path)
         .join("logs")
         .join("latest.log");
-    let channel = ChannelId::new(channel_id);
+    let channel = channel_id;
     let mapping = load_mapping(&config.path_to_mapping_file);
 
     if !log_path.exists() {
         eprintln!("❌ Log file not found: {log_path:?}");
         eprintln!("❌ Check mc_server_path in config.json");
-        let _ = shutdown_tx.send(());
+        let _ = shutdown_tx.send(()).await;
         return;
     }
 
@@ -59,7 +59,7 @@ pub async fn watch_log(
 
                 if should_shutdown {
                     println!("🛑 Server stop detected from log.");
-                    let _ = shutdown_tx.send(());
+                    let _ = shutdown_tx.send(()).await;
                     return;
                 }
             }
@@ -190,7 +190,7 @@ async fn handle_log_line(
                 .player_join
                 .replace("{player}", &player);
             let _ = channel
-                .send_message(http, CreateMessage::default().content(msg))
+                .send_message(http, CreateMessage::new().content(msg))
                 .await;
         }
         return false;
@@ -205,7 +205,7 @@ async fn handle_log_line(
                 .player_leave
                 .replace("{player}", &player);
             let _ = channel
-                .send_message(http, CreateMessage::default().content(msg))
+                .send_message(http, CreateMessage::new().content(msg))
                 .await;
         }
         return false;
@@ -215,7 +215,7 @@ async fn handle_log_line(
     if DEATH_KEYWORDS.iter().any(|kw| content.contains(kw)) {
         if let Some(msg) = parse_death(content, mapping, config) {
             let _ = channel
-                .send_message(http, CreateMessage::default().content(msg))
+                .send_message(http, CreateMessage::new().content(msg))
                 .await;
         }
     }
